@@ -45,7 +45,7 @@ Volume=%h/Code/zigbee2mqtt:/app/data
 Volume=/run/udev:/run/udev:ro
 Volume=/etc/localtime:/etc/localtime:ro
 AddDevice=/dev/ttyAMA0:/dev/ttyAMA0
-PodmanArgs=--group-add=keep-groups
+GroupAdd=keep-groups
 
 [Service]
 Restart=always
