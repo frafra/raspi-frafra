@@ -1,0 +1,7 @@
+let temperature = file("/bme280/in_temp_input", true).string().trim().number()
+let pressure = file("/bme280/in_pressure_input", true).string().trim().number()
+let humidity = file("/bme280/in_humidityrelative_input", true).string().trim().number()
+
+root.temperature = ($temperature / 10).round() / 100.0
+root.pressure = ($pressure * 1000).round() / 100.0
+root.humidity = ($humidity / 10).round() / 100.0

@@ -3,3 +3,6 @@ authors = ["Francesco Frassinelli"]
 language = "it"
 src = "src"
 title = "Raspberry Pi di FraFra"
+
+[build]
+extra-watch-dirs = ["bento"]

@@ -1,8 +1,8 @@
 # MQTT (Mosquitto)
 
-[Mosquitto](https://mosquitto.org/) è il broker MQTT scelto, che mette in comunicazione i dispositivi Zigbee e il sensore BME280 con Home Assistant.
+[Mosquitto](https://mosquitto.org/) è il broker MQTT scelto, che mette in comunicazione i dispositivi Zigbee e i sensori BME280 e PMS5003 con Home Assistant.
 
-Serve Podman, installato come descritto in [Requisiti](../requisiti.md). Il broker va avviato prima di Zigbee2MQTT e Home Assistant, che lo richiamano nelle rispettive unit.
+Serve Podman, installato come descritto in [Requisiti](../requisiti.md). Il broker va avviato prima di Zigbee2MQTT, Home Assistant e Bento, che lo richiamano nelle rispettive unit.
 
 ## Configurazione
 

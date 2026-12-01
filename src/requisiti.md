@@ -16,10 +16,10 @@ sudo apt install --no-install-recommends podman uidmap slirp4netns
 
 ## Directory
 
-I container si configurano in `~/.config/containers/systemd/`, le unità native (come il timer del BME280) in `~/.config/systemd/user/`:
+I container si configurano in `~/.config/containers/systemd/`, come unità [Quadlet](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html):
 
 ```bash
-mkdir -p ~/.config/containers/systemd ~/.config/systemd/user
+mkdir -p ~/.config/containers/systemd
 ```
 
 ## Lingering
@@ -30,4 +30,4 @@ Per far partire i servizi utente all'avvio bisogna abilitare il lingering:
 sudo loginctl enable-linger "$USER"
 ```
 
-Per i parametri disponibili nelle unità: [systemd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) e [systemd.timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html).
+Per i parametri disponibili nelle unità: [podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html).

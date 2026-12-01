@@ -1,0 +1,34 @@
+input:
+  batched:
+    child:
+      file:
+        paths: ["/dev/ttyAMA5"]
+        scanner:
+          lines:
+            custom_delimiter: "BM\x00\x1c"
+            omit_empty: true
+      processors:
+        - mapping: 'from "sensors/pms5003/decode.blobl"'
+        - catch:
+            - mapping: root = deleted()
+    policy:
+      period: 60s
+      processors:
+        - resource: median
+
+pipeline:
+  processors:
+    - mapping: 'from "sensors/pms5003/discovery.blobl"'
+    - unarchive:
+        format: json_array
+    - mapping: |
+        meta topic = this.topic
+        root = this.payload
+    - catch:
+        - log:
+            level: ERROR
+            message: '${! error() }'
+        - mapping: root = deleted()
+
+output:
+  resource: mqtt

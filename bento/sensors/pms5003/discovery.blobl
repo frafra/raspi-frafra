@@ -1,0 +1,62 @@
+map sensor {
+  let host = hostname()
+  let attr = this.key
+  let id = $host + "_pms5003_" + $attr
+  let topic = $host + "/pms5003/" + $attr
+  let industrial = $attr.has_suffix("_cf1")
+  let pm = $attr.replace_all("_cf1", "")
+
+  let names = {
+    "pm1": "PM1",
+    "pm25": "PM2.5",
+    "pm10": "PM10",
+    "pm1_cf1": "PM1 (industrial)",
+    "pm25_cf1": "PM2.5 (industrial)",
+    "pm10_cf1": "PM10 (industrial)",
+    "particles_03": "Particle count > 0.3 µm",
+    "particles_05": "Particle count > 0.5 µm",
+    "particles_10": "Particle count > 1 µm",
+    "particles_25": "Particle count > 2.5 µm",
+    "particles_50": "Particle count > 5 µm",
+    "particles_100": "Particle count > 10 µm"
+  }
+
+  let config = {
+    "unique_id": $id,
+    "name": $names.get($attr),
+    "state_topic": $topic,
+    "state_class": "measurement",
+    "icon": "mdi:air-filter",
+    "device": {
+      "identifiers": [$host + "_pms5003"],
+      "name": "Raspberry Pi PMS5003",
+      "manufacturer": "Plantower",
+      "model": "PMS5003"
+    }
+  }
+
+  let extra = if $attr.has_prefix("pm") {
+    {
+      "device_class": $pm,
+      "unit_of_measurement": "µg/m³",
+      "enabled_by_default": $industrial == false
+    }
+  } else {
+    {
+      "unit_of_measurement": "#/dL"
+    }
+  }
+
+  root = [
+    {
+      "topic": "homeassistant/sensor/" + $id + "/config",
+      "payload": $config.merge($extra)
+    },
+    {
+      "topic": $topic,
+      "payload": this.value.string()
+    }
+  ]
+}
+
+root = this.key_values().map_each(item -> item.apply("sensor")).flatten()

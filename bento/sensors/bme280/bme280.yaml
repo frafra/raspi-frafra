@@ -1,0 +1,34 @@
+input:
+  batched:
+    child:
+      generate:
+        interval: 1s
+        mapping: root = {}
+      processors:
+        - mapping: 'from "sensors/bme280/read.blobl"'
+        - catch:
+            - log:
+                level: ERROR
+                message: '${! error() }'
+            - mapping: root = deleted()
+    policy:
+      period: 60s
+      processors:
+        - resource: median
+
+pipeline:
+  processors:
+    - mapping: 'from "sensors/bme280/discovery.blobl"'
+    - unarchive:
+        format: json_array
+    - mapping: |
+        meta topic = this.topic
+        root = this.payload
+    - catch:
+        - log:
+            level: ERROR
+            message: '${! error() }'
+        - mapping: root = deleted()
+
+output:
+  resource: mqtt

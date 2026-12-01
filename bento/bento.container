@@ -1,0 +1,24 @@
+[Unit]
+Description=Bento environmental sensors
+Requires=mosquitto.service
+After=mosquitto.service
+
+[Container]
+Image=ghcr.io/warpstreamlabs/bento:1
+ContainerName=bento
+Network=host
+HostName=%H
+GroupAdd=keep-groups
+AddDevice=/dev/ttyAMA5
+Mount=type=bind,source=/sys/bus/i2c/devices/1-0077/iio:device0,target=/bme280,ro
+Volume=%h/Code/bento:/config:ro
+WorkingDir=/config
+Exec=-c bento.yaml -r 'resources/*.yaml' streams 'sensors/*/*.yaml'
+
+[Service]
+ExecStartPre=/usr/bin/stty -F /dev/ttyAMA5 9600 raw -echo cs8 -cstopb -parenb -ixon -ixoff -crtscts clocal cread -hupcl min 1 time 0
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

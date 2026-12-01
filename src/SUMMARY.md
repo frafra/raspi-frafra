@@ -11,7 +11,6 @@
 # Servizi
 
 - [MQTT (Mosquitto)](./servizi/mqtt.md)
-- [Sensore BME280](./servizi/bme280.md)
-- [Sensore PMS5003](./servizi/pms5003.md)
+- [Sensori (Bento)](./servizi/bento.md)
 - [Zigbee2MQTT](./servizi/zigbee2mqtt.md)
 - [Home Assistant](./servizi/homeassistant.md)

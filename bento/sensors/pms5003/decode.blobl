@@ -1,0 +1,31 @@
+map decode {
+  let b = this
+  let checksum = 171 + range(0, 26).map_each(i -> $b.index(i)).sum()
+  let expected = $b.index(26) * 256 + $b.index(27)
+  let v = range(0, 24, 2).map_each(i -> $b.index(i) * 256 + $b.index(i + 1))
+
+  root = if $checksum != $expected {
+    deleted()
+  } else {
+    {
+      "pm1_cf1": $v.index(0),
+      "pm25_cf1": $v.index(1),
+      "pm10_cf1": $v.index(2),
+      "pm1": $v.index(3),
+      "pm25": $v.index(4),
+      "pm10": $v.index(5),
+      "particles_03": $v.index(6),
+      "particles_05": $v.index(7),
+      "particles_10": $v.index(8),
+      "particles_25": $v.index(9),
+      "particles_50": $v.index(10),
+      "particles_100": $v.index(11)
+    }
+  }
+}
+
+root = if content().length() == 28 {
+  content().apply("decode")
+} else {
+  deleted()
+}

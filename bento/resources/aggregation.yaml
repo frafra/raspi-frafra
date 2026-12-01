@@ -1,0 +1,14 @@
+processor_resources:
+  - label: median
+    processors:
+      - archive:
+          format: json_array
+      - mapping: |
+          map median {
+            let values = this.sort()
+            let mid = ($values.length() - 1) / 2.0
+            root = ($values.index($mid.floor()) + $values.index($mid.ceil())) / 2.0
+          }
+
+          let samples = this
+          root = $samples.index(0).map_each(f -> $samples.map_each(s -> s.get(f.key)).apply("median"))

@@ -1,0 +1,38 @@
+map sensor {
+  let host = hostname()
+  let attr = this.key
+  let id = $host + "_bme280_" + $attr
+  let topic = $host + "/bme280/" + $attr
+
+  let units = {
+    "temperature": "°C",
+    "pressure": "hPa",
+    "humidity": "%"
+  }
+
+  root = [
+    {
+      "topic": "homeassistant/sensor/" + $id + "/config",
+      "payload": {
+        "name": $attr.capitalize(),
+        "unique_id": $id,
+        "state_topic": $topic,
+        "device_class": $attr,
+        "unit_of_measurement": $units.get($attr),
+        "state_class": "measurement",
+        "device": {
+          "identifiers": [$host + "_bme280"],
+          "name": "Raspberry Pi BME280",
+          "manufacturer": "Bosch Sensortec",
+          "model": "BME280"
+        }
+      }
+    },
+    {
+      "topic": $topic,
+      "payload": "%.2f".format(this.value)
+    }
+  ]
+}
+
+root = this.key_values().map_each(item -> item.apply("sensor")).flatten()

@@ -1,0 +1,7 @@
+output_resources:
+  - label: mqtt
+    mqtt:
+      urls: ["tcp://127.0.0.1:1883"]
+      topic: '${! meta("topic") }'
+      qos: 1
+      retained: true
